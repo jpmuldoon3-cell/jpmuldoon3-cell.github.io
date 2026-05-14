@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>James P. Muldoon III | Sales Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0a1628;--gold:#c8a84b;--gold-light:#e8c96e;--cream:#f7f3ed;--text:#1a1a2e;--muted:#6b7280;--border:#e2d9c8;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(8px);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+  .nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;letter-spacing:0.05em}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--gold)}
+
+  #home{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:6rem 4rem 4rem}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;width:100%}
+  .hero-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 1rem;margin-bottom:1.5rem;border-radius:2px}
+  .hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:0.5rem}
+  .hero-title{font-size:1.1rem;color:var(--gold-light);font-weight:300;margin-bottom:1.5rem;letter-spacing:0.03em}
+  .hero-desc{color:rgba(255,255,255,0.65);font-size:0.95rem;max-width:480px;line-height:1.8;margin-bottom:2rem}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--navy);padding:0.75rem 1.75rem;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block;border-radius:2px}
+  .btn-primary:hover{background:var(--gold-light)}
+  .btn-outline{background:transparent;color:#fff;padding:0.75rem 1.75rem;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:border-color 0.2s;text-decoration:none;display:inline-block;border-radius:2px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  .stats-panel{background:rgba(255,255,255,0.04);border:1px solid rgba(200,168,75,0.3);border-radius:4px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .stat-item{text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);display:block;line-height:1}
+  .stat-label{color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem}
+  .location-badge{display:flex;align-items:center;gap:0.4rem;color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:1rem}
+  .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block}
+
+  .hero-bg-text{position:absolute;bottom:-2rem;right:-1rem;font-family:'Playfair Display',serif;font-size:18rem;font-weight:900;color:rgba(255,255,255,0.02);line-height:1;pointer-events:none;z-index:0}
+  .hero-grid{position:relative;z-index:1}
+
+  section{padding:5rem 2rem}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section-label{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:0.5rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--navy);margin-bottom:3rem;line-height:1.2}
+
+  #work{background:#fff}
+  .impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .impact-card{border:1px solid var(--border);border-radius:4px;padding:2rem;position:relative;overflow:hidden;transition:border-color 0.2s}
+  .impact-card:hover{border-color:var(--gold)}
+  .impact-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold)}
+  .impact-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:0.25rem}
+  .impact-unit{font-size:1rem;color:var(--gold);font-weight:500}
+  .impact-title{font-size:0.85rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.75rem}
+  .impact-desc{font-size:0.9rem;color:var(--muted);line-height:1.7}
+
+  #experience{background:var(--cream)}
+  .timeline{position:relative}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+  .timeline-item{padding-left:2rem;margin-bottom:3rem;position:relative}
+  .timeline-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;background:var(--gold);border-radius:50%}
+  .tl-date{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:0.25rem}
+  .tl-role{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:0.1rem}
+  .tl-org{font-size:0.9rem;color:var(--muted);margin-bottom:0.75rem;font-weight:400}
+  .tl-bullets{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+  .tl-bullets li{font-size:0.88rem;color:#4b5563;padding-left:1rem;position:relative;line-height:1.6}
+  .tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--gold)}
+
+  #skills{background:#fff}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+  .skill-group h4{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);font-weight:500;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+  .skill-tag{font-size:0.8rem;padding:0.3rem 0.8rem;background:var(--cream);border:1px solid var(--border);border-radius:2px;color:#4b5563}
+
+  #contact{background:var(--navy);color:#fff}
+  #contact .section-title{color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .contact-desc{color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:2rem;font-size:0.95rem}
+  .contact-items{display:flex;flex-direction:column;gap:1rem}
+  .contact-item{display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.7);font-size:0.9rem}
+  .contact-icon{width:36px;height:36px;border:1px solid rgba(200,168,75,0.4);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:0.85rem}
+  .contact-panel{background:rgba(255,255,255,0.04);border:1px solid rgba(200,168,75,0.2);border-radius:4px;padding:2.5rem}
+  .contact-panel p{color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:1.5rem;line-height:1.7}
+
+  footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.07);padding:1.5rem 2rem;text-align:center}
+  footer p{color:rgba(255,255,255,0.3);font-size:0.78rem;letter-spacing:0.05em}
+
+  @media(max-width:768px){
+    .hero-grid{grid-template-columns:1fr}
+    .stats-panel{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    nav{padding:1rem}
+    #home{padding:5rem 1.5rem 3rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">JPM</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="hero-bg-text">JPM</div>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-tag">Open to Senior Roles</span>
+      <h1 class="hero-name">James P.<br/>Muldoon III</h1>
+      <p class="hero-title">Territory Sales Manager &amp; Veteran Leader</p>
+      <p class="hero-desc">Sales professional with a military foundation — building high-performance territories, driving strategic growth, and delivering measurable results across industrial, healthcare, and biopharma markets.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">View Impact</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <div class="location-badge"><span class="dot"></span> Harrisburg, NC &middot; Open to Travel</div>
+    </div>
+    <div class="stats-panel">
+      <div class="stat-item">
+        <span class="stat-num">400%</span>
+        <span class="stat-label">Territory Growth</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$3.8M</span>
+        <span class="stat-label">Annual Revenue</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$75M</span>
+        <span class="stat-label">Assets Managed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Years of Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-inner">
+    <p class="section-label">02 / Featured Impact</p>
+    <h2 class="section-title">Results that speak for themselves.</h2>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <p class="impact-title">Territory Revenue Growth</p>
+        <p class="impact-num">400<span class="impact-unit">%</span></p>
+        <p class="impact-desc">Spearheaded explosive growth in a newly developed territory through strategic customer acquisition, retention initiatives, and consultative solution selling across multiple verticals.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-title">Annual Revenue Managed</p>
+        <p class="impact-num">$3.8<span class="impact-unit">M</span></p>
+        <p class="impact-desc">Oversees a mature sales territory with consistent growth and high customer satisfaction, selling air filtration solutions that reduce total cost of ownership and improve IAQ.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-title">Military Assets Managed</p>
+        <p class="impact-num">$780<span class="impact-unit">M</span></p>
+        <p class="impact-desc">Coordinated logistics and maintained full accountability for hundreds of millions in U.S. military assets across domestic and international deployments — zero losses.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-title">Personnel Led</p>
+        <p class="impact-num">1,000<span class="impact-unit">+</span></p>
+        <p class="impact-desc">Led teams at every echelon — from 9-person logistics cells to brigade-level staff supporting over 1,000 soldiers and multiple battalions across complex multi-theater operations.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-title">Multi-Market Expertise</p>
+        <p class="impact-num">#1<span class="impact-unit"> rated</span></p>
+        <p class="impact-desc">Consistently ranked at the top of peer cohorts — "Top 2 of 16," "#1 of 21," and "top of peers" — throughout both military service and civilian career.</p>
+      </div>
+      <div class="impact-card">
+        <p class="impact-title">Cross-Sector Sales</p>
+        <p class="impact-num">4<span class="impact-unit"> verticals</span></p>
+        <p class="impact-desc">Delivers IAQ and filtration solutions across biopharma, education, healthcare, and manufacturing — leveraging performance analytics to quantify lifecycle cost savings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">01 / Career Experience</p>
+    <h2 class="section-title">Built from the ground up.</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <p class="tl-date">Jun 2021 – Present</p>
+        <p class="tl-role">Territory Sales Manager</p>
+        <p class="tl-org">Camfil · Harrisburg, NC</p>
+        <ul class="tl-bullets">
+          <li>Grew a newly developed territory by 400% through strategic acquisition and retention</li>
+          <li>Oversees $3.8M in annual revenue with consistent growth and customer satisfaction</li>
+          <li>Delivers IAQ solutions across biopharma, education, healthcare, and manufacturing</li>
+          <li>Uses performance analytics to quantify lifecycle cost savings for clients</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-date">Jun 2019 – Jun 2021</p>
+        <p class="tl-role">Brigade Asst. Logistics Officer-in-Charge</p>
+        <p class="tl-org">U.S. Army · Fort Bragg, NC</p>
+        <ul class="tl-bullets">
+          <li>Led 9-person team coordinating logistics and $8M budget supporting 1,000+ personnel</li>
+          <li>Planned logistics to transport 500+ personnel and $75M of assets across the country — on time, no losses</li>
+          <li>Directed sustainment planning across 2 Artillery Rocket Battalions and a Support Battalion</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-date">Feb 2018 – Jun 2019</p>
+        <p class="tl-role">Battalion Logistics Officer-in-Charge</p>
+        <p class="tl-org">U.S. Army · Fort Bragg, NC / Kuwait</p>
+        <ul class="tl-bullets">
+          <li>Led 6-person team directing $76M of logistics for 680-person battalion; 4 months deployed to Kuwait</li>
+          <li>Managed inter-theater movement of 680+ pieces of equipment from Croatia to Kuwait with full accountability</li>
+          <li>Rated Commander's "#1 of 21" officers — "superb performance" and "outstanding leadership"</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-date">Mar 2017 – Feb 2018</p>
+        <p class="tl-role">Company Mobility Officer</p>
+        <p class="tl-org">U.S. Army</p>
+        <ul class="tl-bullets">
+          <li>Coordinated logistics for 4,000+ personnel and $780M in assets</li>
+          <li>Deployed $1M of equipment to Romania in support of one of the largest NATO training exercises in the world</li>
+          <li>Rated "top 2 of 16" lieutenants — "phenomenal officer, clearly ahead of peers"</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <p class="tl-date">Sep 2015 – Mar 2017</p>
+        <p class="tl-role">Company Executive Officer / Operations Officer</p>
+        <p class="tl-org">U.S. Army · Republic of Korea</p>
+        <ul class="tl-bullets">
+          <li>Second-in-command of 84-person multinational honor guard company in South Korea</li>
+          <li>Managed $40M in company assets and led 54-person multifunctional cell</li>
+          <li>Maintained 95% training readiness and immediate deployability for combat operations</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">03 / Skills &amp; Capabilities</p>
+    <h2 class="section-title">Proven toolbox. Demonstrated application.</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Sales &amp; Business Development</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Territory Management</span>
+          <span class="skill-tag">New Business Development</span>
+          <span class="skill-tag">Customer Acquisition</span>
+          <span class="skill-tag">Account Retention</span>
+          <span class="skill-tag">Consultative Selling</span>
+          <span class="skill-tag">ROI Analysis</span>
+          <span class="skill-tag">Lifecycle Cost Modeling</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Industries &amp; Markets</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Biopharma</span>
+          <span class="skill-tag">Healthcare</span>
+          <span class="skill-tag">Manufacturing</span>
+          <span class="skill-tag">Education</span>
+          <span class="skill-tag">Indoor Air Quality</span>
+          <span class="skill-tag">HVAC / Filtration</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Leadership &amp; Operations</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Logistics Coordination</span>
+          <span class="skill-tag">Budget Management</span>
+          <span class="skill-tag">Strategic Planning</span>
+          <span class="skill-tag">Crisis Management</span>
+          <span class="skill-tag">Cross-Functional Collaboration</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools &amp; Analytics</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Performance Analytics</span>
+          <span class="skill-tag">Testing Equipment</span>
+          <span class="skill-tag">CRM Platforms</span>
+          <span class="skill-tag">Forecasting</span>
+          <span class="skill-tag">Reporting &amp; Dashboards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">04 / Let's Connect</p>
+    <h2 class="section-title">Open to the right role.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">Targeting senior sales and leadership roles where military discipline meets strategic growth. Strong track record across industrial and life science markets. Open to travel-heavy or remote territories.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <span>Jpmuldoon3@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✆</div>
+            <span>(810) 304-0696</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⌖</div>
+            <span>Harrisburg, NC 28075</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-panel">
+        <p>BS Diplomacy &amp; Military Studies — Hawaii Pacific University, 2015<br/><br/>U.S. Army Officer · Honorable Service<br/>Varsity Football (Captain, All-State) · Powerlifting (National Competitor)</p>
+        <a href="mailto:Jpmuldoon3@gmail.com" class="btn-primary">Send Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>James P. Muldoon III &nbsp;·&nbsp; Territory Sales Manager &nbsp;·&nbsp; Harrisburg, NC</p>
+</footer>
+
+</body>
+</html>
